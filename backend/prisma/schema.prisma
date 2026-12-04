@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Usuario {
+  id    Int    @id @default(autoincrement())
+  nome  String @db.VarChar(120)
+  email String @unique @db.VarChar(191)
+  senha String @db.VarChar(60)
+}
+
+model Cliente {
+  id       Int       @id @default(autoincrement())
+  nome     String    @db.VarChar(120)
+  cpf      String    @db.VarChar(100)
+  telefone String    @db.VarChar(20)
+  email    String    @db.VarChar(191)
+  veiculos Veiculo[]
+}
+
+model Veiculo {
+  id           Int           @id @default(autoincrement())
+  placa        String        @unique @db.VarChar(7)
+  marca        String        @db.VarChar(60)
+  modelo       String        @db.VarChar(60)
+  ano          Int
+  clienteId    Int
+  cliente      Cliente       @relation(fields: [clienteId], references: [id])
+  agendamentos Agendamento[]
+
+  @@index([clienteId])
+}
+
+model Agendamento {
+  id              Int      @id @default(autoincrement())
+  veiculoId       Int
+  dataAgendamento DateTime
+  servico         String   @db.VarChar(120)
+  observacoes     String?  @db.Text
+  veiculo         Veiculo  @relation(fields: [veiculoId], references: [id])
+
+  @@index([veiculoId])
+}

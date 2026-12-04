@@ -1,0 +1,641 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #172338;
+  background: #f3f5f8;
+  font-synthesis: none;
+  line-height: 1.5;
+  --marinho: #121d2e;
+  --texto-suave: #4e5e72;
+  --borda: #dce2eb;
+  --superficie: #fff;
+  --amarelo: #f4ba51;
+  --raio: 0.875rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid #315ca8;
+  outline-offset: 3px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  color: inherit;
+  font-weight: 400;
+  background: #fcfdff;
+  border: 1px solid #acb7c8;
+  border-radius: 0.5rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+
+button {
+  min-height: 2.625rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--amarelo);
+  color: #261d0c;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #e9a93d;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+small {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.marca-simbolo {
+  display: grid;
+  flex: 0 0 2.375rem;
+  height: 2.375rem;
+  place-items: center;
+  border-radius: 0.625rem;
+  color: #21190a;
+  background: var(--amarelo);
+  font-size: 0.79rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.aplicacao {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 1.65rem;
+  min-height: 100dvh;
+  padding: 1.5rem 0.85rem 1rem;
+  color: #f5f7fb;
+  background: var(--marinho);
+}
+
+.menu-marca {
+  margin-inline: 0.35rem;
+}
+
+.menu nav {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.menu nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.5rem;
+  color: #d5deed;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.menu nav a:hover {
+  color: #fff;
+  background: #20304a;
+}
+
+.menu nav a[aria-current="page"] {
+  color: #ffd387;
+  background: #24324a;
+}
+
+.menu nav a[aria-current="page"]::before {
+  position: absolute;
+  inset: 0.55rem auto 0.55rem 0;
+  width: 3px;
+  border-radius: 99px;
+  background: var(--amarelo);
+  content: "";
+}
+
+.menu :focus-visible {
+  outline-color: #ffd387;
+  outline-offset: 1px;
+}
+
+.menu-conta {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 0.85rem 0.35rem 0;
+  border-top: 1px solid #364357;
+}
+
+.menu-usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.menu-iniciais {
+  display: grid;
+  flex: 0 0 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #e7eefb;
+  background: #2a3c58;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.035em;
+}
+
+.menu-nome {
+  overflow-wrap: anywhere;
+}
+
+.menu-conta button {
+  justify-self: start;
+  padding-inline: 0.75rem;
+  color: #ebf1fb;
+  border-color: #566479;
+  background: transparent;
+  font-size: 0.825rem;
+}
+
+.menu-conta button:hover:not(:disabled) {
+  background: #25344b;
+}
+
+.conteudo {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding: clamp(1.35rem, 3.4vw, 3rem);
+}
+
+.cabecalho-pagina {
+  margin-bottom: 1.35rem;
+}
+
+.boas-vindas {
+  display: flex;
+  align-items: end;
+  min-height: clamp(13rem, 27vw, 20rem);
+  padding: clamp(1.4rem, 4vw, 3rem);
+  border-radius: var(--raio);
+  color: #f8fafc;
+  background: var(--marinho);
+  background-image:
+    linear-gradient(90deg, #121d2e 12%, #121d2e 32%, #121d2e66 70%, #121d2e33),
+    url("./assets/oficina.jpg");
+  background-position:
+    center,
+    right 55%;
+  background-size:
+    cover,
+    72% auto;
+  background-repeat: no-repeat;
+}
+
+.boas-vindas h1 {
+  max-width: 36rem;
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 12px #121d2e;
+}
+
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.atalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  min-height: 6.5rem;
+  padding: 1.1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.atalho:hover {
+  border-color: #91a3bf;
+  background: #fafdff;
+}
+
+.atalho strong,
+.atalho strong + span {
+  display: block;
+}
+
+.atalho strong {
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.atalho strong + span {
+  color: var(--texto-suave);
+  font-size: 0.86rem;
+}
+
+.atalho-seta {
+  display: grid;
+  flex: 0 0 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #713c03;
+  background: #fff2d6;
+}
+
+.login {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  min-height: 100dvh;
+  background: var(--superficie);
+}
+
+.login-foto {
+  display: flex;
+  align-items: end;
+  min-height: 13rem;
+  padding: 0.75rem;
+  background: var(--marinho) url("./assets/oficina.jpg") 67% 53% / cover
+    no-repeat;
+}
+
+.foto-credito {
+  padding: 0.18rem 0.45rem;
+  border-radius: 0.25rem;
+  background: #121d2ed9;
+  color: #fff;
+  font-size: 0.72rem;
+}
+
+.foto-credito:hover {
+  text-decoration: underline;
+}
+
+.login-painel {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: clamp(1.5rem, 6vw, 4.5rem);
+}
+
+.login-conteudo {
+  width: min(100%, 23rem);
+}
+
+.login h1 {
+  margin: 2.25rem 0 1.35rem;
+}
+
+.login form {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.login form label:not(:first-child) {
+  margin-top: 0.65rem;
+}
+
+.login form button {
+  margin-top: 0.85rem;
+}
+
+.estado-sessao {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 0.75rem;
+  min-height: 100dvh;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+  padding: 1.5rem;
+}
+
+.login label,
+.cadastro label {
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.form-cadastro,
+.painel-registros {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: 0 2px 6px #17233808;
+}
+
+.form-cadastro {
+  padding: clamp(1rem, 2.3vw, 1.5rem);
+}
+
+.form-cadastro h2 {
+  margin-bottom: 1.1rem;
+}
+
+.form-cadastro fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cadastro label {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.acoes-cadastro,
+.busca-clientes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem;
+}
+
+.acoes-cadastro {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+}
+
+.acoes-cadastro button[type="submit"] {
+  min-width: 6rem;
+}
+
+.acoes-cadastro button[type="button"],
+.tabela-cadastro button,
+.busca-clientes button {
+  border-color: #aebaca;
+  color: #233952;
+  background: #fff;
+}
+
+.acoes-cadastro button[type="button"]:hover:not(:disabled),
+.tabela-cadastro button:hover:not(:disabled),
+.busca-clientes button:hover:not(:disabled) {
+  background: #eaf0f8;
+}
+
+.painel-registros {
+  margin-top: 1.1rem;
+}
+
+.registros-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1rem clamp(1rem, 2.3vw, 1.5rem);
+}
+
+.busca-clientes {
+  flex: 0 1 24rem;
+  width: 100%;
+}
+
+.busca-clientes label {
+  flex: 1 1 12rem;
+}
+
+.busca-clientes button {
+  min-height: 2.75rem;
+}
+
+.estado-registros {
+  padding: 0.5rem 1.5rem 1.2rem;
+  color: var(--texto-suave);
+}
+
+.tabela-cadastro {
+  overflow-x: auto;
+  border-radius: 0 0 var(--raio) var(--raio);
+}
+
+.tabela-cadastro:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabela-cadastro table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-cadastro th,
+.tabela-cadastro td {
+  padding: 0.8rem 0.9rem;
+  border-top: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabela-cadastro th {
+  white-space: nowrap;
+  color: #43536a;
+  background: #eef2f7;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tabela-cadastro td {
+  font-size: 0.88rem;
+}
+
+.tabela-cadastro tbody tr:hover {
+  background: #f5f8fc;
+}
+
+.tabela-cadastro td:first-child {
+  font-weight: 650;
+}
+
+.tabela-cadastro button {
+  min-height: 2.35rem;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+.tabela-cadastro time {
+  white-space: nowrap;
+}
+
+.observacoes-agendamento {
+  grid-column: 1 / -1;
+}
+
+.observacoes-agendamento textarea {
+  resize: vertical;
+}
+
+.observacoes-tabela {
+  min-width: 8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.aviso {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.aviso.erro {
+  border-color: #eabbbd;
+  color: #8c2632;
+  background: #fff1f2;
+}
+
+.aviso.sucesso {
+  border-color: #aed9bf;
+  color: #20553a;
+  background: #edf9f1;
+}
+
+@media (max-width: 48rem) {
+  .aplicacao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.65rem 0.4rem;
+    min-height: auto;
+    padding: 0.7rem 0.8rem 0.55rem;
+  }
+
+  .menu-marca {
+    align-self: center;
+  }
+
+  .menu nav {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow-x: auto;
+    padding: 0.225rem;
+  }
+
+  .menu nav a {
+    flex-shrink: 0;
+    min-height: 2.35rem;
+    padding-inline: 0.65rem;
+  }
+
+  .menu-conta {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 0 0.2rem;
+    border: 0;
+  }
+
+  .menu-usuario {
+    display: none;
+  }
+
+  .boas-vindas {
+    background-size: cover, cover;
+  }
+
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .login-foto {
+    min-height: clamp(10rem, 36vw, 14rem);
+  }
+
+  .login-painel {
+    align-items: start;
+  }
+
+  .login h1 {
+    margin-top: 1.55rem;
+  }
+}
